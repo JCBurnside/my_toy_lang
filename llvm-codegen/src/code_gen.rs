@@ -197,30 +197,30 @@ impl<'ctx> CodeGen<'ctx> {
                     DIFlags::PUBLIC,
                 )
             };
-            todo!("DEBUG INFO!!!")
-            // let fun_scope = dibuilder.create_function(
-            //     difile.as_debug_info_scope(),
-            //     &decl.ident,
-            //     Some(&decl.ident),
-            //     difile.clone(),
-            //     decl.loc.0.try_into().unwrap(),
-            //     fnty,
-            //     false, //TODO will be based on access level.
-            //     true, //TODO deal with foward declares.  likely to come with multiple file programs and external linking
-            //     decl.loc.0.try_into().unwrap(),
-            //     DIFlags::PUBLIC,
-            //     false,
-            // );
-            // v.set_subprogram(fun_scope);
-            // let _loc = dibuilder.create_debug_location(
-            //     self.ctx,
-            //     decl.loc.0.try_into().unwrap(),
-            //     decl.loc.1.try_into().unwrap(),
-            //     fun_scope.as_debug_info_scope(),
-            //     None,
-            // );
-            // // self.builder.set_current_debug_location(loc);
-            // self.difunction = Some(fun_scope);
+            // todo!("DEBUG INFO!!!")
+            let fun_scope = dibuilder.create_function(
+                difile.as_debug_info_scope(),
+                &decl.ident,
+                Some(&decl.ident),
+                difile.clone(),
+                decl.loc.0.try_into().unwrap(),
+                fnty,
+                false, //TODO will be based on access level.
+                true, //TODO deal with foward declares.  likely to come with multiple file programs and external linking
+                decl.loc.0.try_into().unwrap(),
+                DIFlags::PUBLIC,
+                false,
+            );
+            v.set_subprogram(fun_scope);
+            let _loc = dibuilder.create_debug_location(
+                self.ctx,
+                decl.loc.0.try_into().unwrap(),
+                decl.loc.1.try_into().unwrap(),
+                fun_scope.as_debug_info_scope(),
+                None,
+            );
+            // self.builder.set_current_debug_location(loc);
+            self.difunction = Some(fun_scope);
         }
         let args_block = self.ctx.append_basic_block(v, "arg_declarations");
         self.builder.position_at_end(args_block);

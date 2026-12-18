@@ -703,7 +703,7 @@ impl Statement {
             Self::IfStatement(if_) => if_.loc.clone(),
             Self::Match(match_) => match_.loc.clone(),
             Self::Expr(e) => e.get_loc(),
-            Self::Error => crate::Location::User { file:"".to_string(), span:0..0},
+            Self::Error => crate::Location::Language,
         }
     }
 
@@ -1118,7 +1118,7 @@ impl Expr {
             | Expr::StringLiteral(_)
             | Expr::CharLiteral(_)
             | Expr::UnitLiteral
-            | Expr::Error => crate::Location::User { file:"".to_string(), span:0..0},
+            | Expr::Error => crate::Location::Language,
             Expr::Compose { lhs, rhs } => todo!("REMOVE"),
             Expr::UnaryOpCall(UnaryOpCall { loc, .. })
             | Expr::FnCall(FnCall { loc, .. })

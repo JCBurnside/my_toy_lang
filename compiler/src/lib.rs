@@ -50,18 +50,14 @@ pub enum Location {
 
         file : String,
         span : Range<usize>,
+        line : usize,
+        col  : usize,
     },
     Language,
 }
-#[cfg(test)]
-impl From<(usize,usize)> for Location {
-    fn from(value: (usize,usize)) -> Self {
-        Self::User {
-            file : "".into(),
-            span : value.0 .. value.1
-        }
-    }
-}
+
+
+
 
 pub fn get_untyped_ast(
     input: &str,

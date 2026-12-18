@@ -12,7 +12,7 @@ use inkwell::{
 };
 use multimap::MultiMap;
 use type_resolver::TypeResolver;
-
+mod debug_info;
 //TODO! move doing the forward declares into here.
 pub fn compile_file(
     mut ast: compiler::typed_ast::FileTyped,
